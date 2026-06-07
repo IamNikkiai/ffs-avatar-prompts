@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Their AI Doesn't Know You Exist. These Prompts Fix That. | Full Frame Society</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --burgundy: #651E26;
+  --burgundy-hover: #7a2430;
+  --olive: #727460;
+  --blush: #F6C7C8;
+  --cream: #F5F2EB;
+  --dark: #1C1714;
+  --stone: #D9D5CC;
+  --white: #ffffff;
+  --sidebar-w: 260px;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans', Arial, sans-serif;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--cream);
+  color: var(--dark);
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ── HERO ── */
+.hero {
+  background: var(--burgundy);
+  padding: 44px 40px 40px;
+}
+
+.hero-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 40px;
+  align-items: end;
+}
+
+.hero-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--blush);
+  font-weight: 500;
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hero-eyebrow a {
+  color: var(--blush);
+  text-decoration: none;
+  opacity: 0.8;
+  transition: opacity 0.15s;
+}
+.hero-eyebrow a:hover { opacity: 1; }
+
+.hero-dot { opacity: 0.4; }
+
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 42px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.1;
+  margin-bottom: 12px;
+}
+
+.hero-title span { color: var(--blush); }
+
+.hero-subtitle {
+  font-size: 15px;
+  color: var(--blush);
+  line-height: 1.7;
+  max-width: 480px;
+  opacity: 0.88;
+  margin-bottom: 0;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 12px;
+  align-items: flex-end;
+  flex-shrink: 0;
+}
+
+.stat-box {
+  background: rgba(255,255,255,0.1);
+  border: 1px solid rgba(246,199,200,0.25);
+  border-radius: 10px;
+  padding: 14px 20px;
+  text-align: center;
+  min-width: 90px;
+}
+
+.stat-label {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blush);
+  opacity: 0.7;
+  margin-bottom: 4px;
+}
+
+.stat-num {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1;
+}
+
+/* ── INSTRUCTIONS STRIP ── */
+.instructions-strip {
+  background: var(--dark);
+  padding: 14px 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.instructions-text {
+  font-size: 13px;
+  color: var(--stone);
+  line-height: 1.6;
+  max-width: 680px;
+}
+
+.instructions-text strong {
+  color: var(--cream);
+  font-weight: 600;
+}
+
+.tools-pills {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.tool-pill {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: rgba(246,199,200,0.12);
+  color: var(--blush);
+  border: 1px solid rgba(246,199,200,0.2);
+  white-space: nowrap;
+}
+
+/* ── LAYOUT ── */
+.app-body {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  gap: 0;
+  min-height: calc(100vh - 220px);
+}
+
+/* ── SIDEBAR ── */
+.sidebar {
+  padding: 28px 20px;
+  border-right: 1px solid var(--stone);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  background: var(--cream);
+}
+
+.sidebar-heading {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--burgundy);
+  font-weight: 600;
+  margin-bottom: 4px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sidebar-sub {
+  font-size: 12px;
+  color: var(--olive);
+  line-height: 1.5;
+  margin-bottom: 16px;
+}
+
+.search-wrap {
+  position: relative;
+  margin-bottom: 10px;
+}
+
+.search-icon {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+  color: var(--olive);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 9px 12px 9px 32px;
+  font-size: 13px;
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--dark);
+  font-family: var(--font-sans);
+  transition: border-color 0.15s;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--burgundy);
+}
+
+.search-input::placeholder { color: var(--stone); }
+
+.nav-btn {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--stone);
+  background: var(--white);
+  color: var(--dark);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  margin-bottom: 6px;
+  transition: all 0.15s;
+}
+
+.nav-btn:hover { border-color: var(--burgundy); color: var(--burgundy); }
+
+.nav-btn.active {
+  background: var(--burgundy);
+  border-color: var(--burgundy);
+  color: var(--cream);
+}
+
+.nav-btn-count {
+  font-size: 12px;
+  font-weight: 600;
+  opacity: 0.7;
+}
+
+.nav-btn.active .nav-btn-count { opacity: 1; }
+
+.sidebar-divider {
+  height: 1px;
+  background: var(--stone);
+  margin: 14px 0;
+}
+
+.cat-nav-item {
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-bottom: 4px;
+  transition: background 0.15s;
+}
+
+.cat-nav-item:hover { background: rgba(101,30,38,0.06); }
+
+.cat-nav-item.active {
+  background: rgba(101,30,38,0.08);
+  border-left: 2px solid var(--burgundy);
+  padding-left: 10px;
+}
+
+.cat-nav-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dark);
+  margin-bottom: 3px;
+}
+
+.cat-nav-item.active .cat-nav-name { color: var(--burgundy); }
+
+.cat-nav-count {
+  font-size: 12px;
+  color: var(--olive);
+  font-weight: 500;
+}
+
+.cat-nav-desc {
+  font-size: 11px;
+  color: var(--olive);
+  line-height: 1.45;
+}
+
+/* ── CTA SIDEBAR ── */
+.sidebar-cta {
+  background: var(--burgundy);
+  border-radius: 10px;
+  padding: 18px 16px;
+  margin-top: 20px;
+}
+
+.sidebar-cta-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--blush);
+  font-weight: 600;
+  margin-bottom: 6px;
+  opacity: 0.8;
+}
+
+.sidebar-cta-title {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 8px;
+}
+
+.sidebar-cta-sub {
+  font-size: 12px;
+  color: var(--blush);
+  line-height: 1.55;
+  margin-bottom: 14px;
+  opacity: 0.85;
+}
+
+.sidebar-cta-btn {
+  display: block;
+  width: 100%;
+  padding: 10px;
+  background: var(--cream);
+  color: var(--burgundy);
+  border: none;
+  border-radius: 7px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.sidebar-cta-btn:hover { background: var(--blush); }
+
+/* ── MAIN CONTENT ── */
+.main {
+  padding: 32px 36px 60px;
+}
+
+.section-header {
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--stone);
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--dark);
+  margin-bottom: 4px;
+}
+
+.section-desc {
+  font-size: 14px;
+  color: var(--olive);
+  line-height: 1.6;
+}
+
+.section-meta {
+  font-size: 12px;
+  color: var(--stone);
+  margin-top: 6px;
+  font-weight: 500;
+}
+
+/* ── PROMPT CARDS ── */
+.prompts-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.prompt-card {
+  background: var(--white);
+  border: 1px solid var(--stone);
+  border-radius: 12px;
+  padding: 20px 22px;
+  transition: box-shadow 0.15s;
+}
+
+.prompt-card:hover {
+  box-shadow: 0 2px 14px rgba(101,30,38,0.07);
+}
+
+.prompt-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+  gap: 12px;
+}
+
+.prompt-title-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+}
+
+.prompt-num {
+  font-family: var(--font-serif);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.prompt-name {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.cat-badge {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 10px;
+  border-radius: 20px;
+  flex-shrink: 0;
+}
+
+.cat-podcast      { background: #EDE8F5; color: #4a2d7a; }
+.cat-ugc          { background: #F6C7C8; color: var(--burgundy); }
+.cat-social       { background: #E8EAD8; color: #4a4e30; }
+.cat-spokesperson { background: #D4E8DF; color: #1a5c41; }
+
+.prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.fav-btn {
+  background: none;
+  border: none;
+  font-size: 16px;
+  cursor: pointer;
+  color: var(--stone);
+  padding: 4px;
+  transition: color 0.15s, transform 0.15s;
+  line-height: 1;
+}
+
+.fav-btn:hover { color: var(--burgundy); transform: scale(1.1); }
+.fav-btn.favorited { color: var(--burgundy); }
+
+.copy-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 8px 16px;
+  border-radius: 7px;
+  background: var(--burgundy);
+  color: var(--cream);
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.copy-btn:hover { background: var(--burgundy-hover); }
+.copy-btn.copied { background: #1a5c41; }
+
+.prompt-body {
+  font-size: 13px;
+  line-height: 1.75;
+  color: var(--olive);
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 8px;
+  padding: 14px 16px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  margin-bottom: 12px;
+}
+
+.prompt-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.prompt-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.tool-tag {
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--olive);
+  background: var(--cream);
+  border: 1px solid var(--stone);
+  border-radius: 4px;
+  padding: 2px 8px;
+}
+
+/* ── NO RESULTS ── */
+.no-results {
+  text-align: center;
+  padding: 60px 24px;
+  color: var(--olive);
+}
+
+.no-results p { font-size: 15px; margin-bottom: 8px; }
+.no-results small { font-size: 13px; color: var(--stone); }
+
+/* ── CTA BANNER ── */
+.cta-banner {
+  background: var(--burgundy);
+  border-radius: 14px;
+  padding: 32px 36px;
+  margin-top: 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: center;
+}
+
+.cta-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--blush);
+  font-weight: 600;
+  margin-bottom: 8px;
+  opacity: 0.8;
+}
+
+.cta-title {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--cream);
+  line-height: 1.2;
+  margin-bottom: 8px;
+}
+
+.cta-sub {
+  font-size: 14px;
+  color: var(--blush);
+  line-height: 1.65;
+  opacity: 0.88;
+}
+
+.cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex-shrink: 0;
+  min-width: 200px;
+}
+
+.cta-btn-primary {
+  display: block;
+  padding: 13px 24px;
+  background: var(--cream);
+  color: var(--burgundy);
+  border: none;
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+
+.cta-btn-primary:hover { background: var(--blush); }
+
+.cta-btn-secondary {
+  display: block;
+  padding: 10px 24px;
+  background: transparent;
+  color: var(--blush);
+  border: 1px solid rgba(246,199,200,0.4);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.15s;
+}
+
+.cta-btn-secondary:hover { border-color: var(--blush); background: rgba(246,199,200,0.1); }
+
+/* ── FOOTER ── */
+.site-footer {
+  background: var(--dark);
+  padding: 24px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand {
+  font-family: var(--font-serif);
+  font-size: 14px;
+  font-style: italic;
+  color: var(--stone);
+}
+
+.footer-brand a {
+  color: var(--blush);
+  text-decoration: none;
+  font-style: normal;
+  font-weight: 600;
+}
+
+.footer-brand a:hover { color: var(--cream); }
+
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-links a {
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--stone);
+  text-decoration: none;
+  transition: color 0.15s;
+  opacity: 0.7;
+}
+
+.footer-links a:hover { color: var(--blush); opacity: 1; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  .hero-inner { grid-template-columns: 1fr; gap: 24px; }
+  .hero-stats { justify-content: flex-start; }
+  .app-body { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--stone); }
+  .cta-banner { grid-template-columns: 1fr; }
+  .instructions-strip { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .hero { padding: 32px 20px 28px; }
+  .main { padding: 24px 20px 48px; }
+  .hero-title { font-size: 30px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<header class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <a href="https://fullframesociety.com" target="_blank">Full Frame Society</a>
+        
+        
+      </div>
+      <h1 class="hero-title">Their AI Doesn't Know You Exist. <span>These Prompts Fix That.</span></h1>
+      <p class="hero-subtitle">Copy-paste prompts to generate photorealistic plus-size avatar character references. Filter by use case. Paste and go.</p>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-box">
+        <div class="stat-label">Prompts</div>
+        <div class="stat-num">30</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Categories</div>
+        <div class="stat-num">4</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Visible</div>
+        <div class="stat-num" id="visible-count">30</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- INSTRUCTIONS -->
+<div class="instructions-strip">
+  <p class="instructions-text">
+    <strong>How to use:</strong> Pick a category from the sidebar, copy any prompt, paste it directly into Google Flow, Grok, ChatGPT Image, or Midjourney. Each prompt produces a character reference — your avatar's visual identity. Save your favorites as you go.
+  </p>
+  <div class="tools-pills">
+    <span class="tool-pill">Google Flow</span>
+    <span class="tool-pill">Grok</span>
+    <span class="tool-pill">ChatGPT Image</span>
+    <span class="tool-pill">Midjourney</span>
+  </div>
+</div>
+
+<!-- APP BODY -->
+<div class="app-body">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-heading">
+      ☰ Navigate Prompts
+    </div>
+    <p class="sidebar-sub">Filter prompts by use case or search by keyword.</p>
+
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" class="search-input" id="search-input" placeholder="Search prompts or keywords…">
+    </div>
+
+    <button class="nav-btn active" data-filter="all" onclick="setFilter('all', this)">
+      <span>Show all prompts</span>
+      <span class="nav-btn-count">30</span>
+    </button>
+
+    <button class="nav-btn" data-filter="favorites" onclick="setFilter('favorites', this)">
+      <span>♡ Favorites</span>
+      <span class="nav-btn-count" id="fav-count">0</span>
+    </button>
+
+    <div class="sidebar-divider"></div>
+
+    <div class="cat-nav-item active" data-filter="all" onclick="setFilter('all', this)">
+      <div class="cat-nav-name">
+        <span>All Categories</span>
+        <span class="cat-nav-count">30</span>
+      </div>
+      <div class="cat-nav-desc">Every prompt across all four use cases.</div>
+    </div>
+
+    <div class="cat-nav-item" data-cat="podcast" onclick="setFilter('podcast', this)">
+      <div class="cat-nav-name">
+        <span>Podcast</span>
+        <span class="cat-nav-count">8</span>
+      </div>
+      <div class="cat-nav-desc">Host frames, thumbnails, storytelling and authority shots.</div>
+    </div>
+
+    <div class="cat-nav-item" data-cat="ugc" onclick="setFilter('ugc', this)">
+      <div class="cat-nav-name">
+        <span>UGC Ad</span>
+        <span class="cat-nav-count">8</span>
+      </div>
+      <div class="cat-nav-desc">Review, testimonial, hook, and conversion frames.</div>
+    </div>
+
+    <div class="cat-nav-item" data-cat="social" onclick="setFilter('social', this)">
+      <div class="cat-nav-name">
+        <span>Social Content</span>
+        <span class="cat-nav-count">7</span>
+      </div>
+      <div class="cat-nav-desc">Carousel covers, Reels hooks, educational and BTS content.</div>
+    </div>
+
+    <div class="cat-nav-item" data-cat="spokesperson" onclick="setFilter('spokesperson', this)">
+      <div class="cat-nav-name">
+        <span>Brand Spokesperson</span>
+        <span class="cat-nav-count">7</span>
+      </div>
+      <div class="cat-nav-desc">Primary brand face, CEO, coach, course creator, and luxury frames.</div>
+    </div>
+
+    <!-- SIDEBAR CTA -->
+    <div class="sidebar-cta">
+      <div class="sidebar-cta-eyebrow">Ready for more?</div>
+      <div class="sidebar-cta-title">Join The Visibility Vault</div>
+      <div class="sidebar-cta-sub">Monthly prompt packs, tutorials, Canva templates, and representation-first assets — dropped every month.</div>
+      <a href="[URL-TBD]" class="sidebar-cta-btn">Join The Visibility Vault</a>
+    </div>
+
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="section-header" id="section-header">
+      <h2 class="section-title" id="section-title">All Prompts</h2>
+      <p class="section-desc" id="section-desc">Every avatar prompt across all four use cases. Filter by category to narrow your view.</p>
+      <p class="section-meta" id="section-meta">Showing 30 prompts</p>
+    </div>
+
+    <div class="prompts-list" id="prompts-list"></div>
+
+    <!-- CTA BANNER -->
+    <div class="cta-banner">
+      <div>
+        <div class="cta-eyebrow">You were always the main character.</div>
+        <h3 class="cta-title">Ready to build your full visual identity?</h3>
+        <p class="cta-sub">The Visibility Vault gives you fresh prompt packs, tutorials, and representation-first assets every month — so your brand always looks like you.</p>
+      </div>
+      <div class="cta-actions">
+        <a href="[URL-TBD]" class="cta-btn-primary">Join The Visibility Vault</a>
+        <a href="https://fullframesociety.com" class="cta-btn-secondary" target="_blank">Visit Full Frame Society</a>
+      </div>
+    </div>
+  </main>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+  <div class="footer-brand">
+    <a href="https://fullframesociety.com" target="_blank">Full Frame Society</a>
+    &nbsp;·&nbsp; "You were always the main character."
+  </div>
+  <div class="footer-links">
+    <a href="[URL-TBD]">Privacy Policy</a>
+    <a href="[URL-TBD]">Terms of Use</a>
+    <a href="[URL-TBD]">Disclaimer</a>
+    <a href="https://fullframesociety.com" target="_blank">fullframesociety.com</a>
+  </div>
+</footer>
+
+<script>
+const PROMPTS = [
+  // PODCAST
+  { id:1, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Solo Host — Authority', tools:['Midjourney','ChatGPT Image','Grok'], prompt:'Avatar character reference: plus-size Black woman, late 30s to mid 40s, natural hair styled in a high puff, deep brown skin, wearing a structured blazer in deep burgundy over a cream blouse. Seated at a minimal podcast desk, hands rested, expression: calm authority. Photorealistic, editorial lighting, shallow depth of field. She is the expert. She knows it without performing it.' },
+  { id:2, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Solo Host — Warm & Candid', tools:['Google Flow','Midjourney','ChatGPT Image'], prompt:'Avatar character reference: plus-size Latina woman, early 40s, wavy dark hair loose past the shoulders, medium brown skin, wearing a relaxed linen button-down in olive green. Seated slightly turned toward camera, one arm on the desk, warm half-smile. Podcast environment implied by soft background blur. Photorealistic. The energy is: I am talking to my best client, not performing for a camera.' },
+  { id:3, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Interview Format — Co-host Energy', tools:['Midjourney','Grok'], prompt:'Avatar character reference: plus-size mixed-race woman, mid 30s, loose curls, warm medium-deep complexion, wearing a structured mock-neck top in warm stone. Leaning slightly forward, hands clasped, expression engaged and listening. Clean studio background in warm cream tones. Photorealistic, editorial quality. She is fully present — not performing presence.' },
+  { id:4, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Intro Frame — Bold Statement', tools:['ChatGPT Image','Midjourney'], prompt:'Avatar character reference: plus-size dark-skinned Black woman, late 40s, short natural hair with a defined shape, wearing a bold jewel-tone blouse in deep teal, gold earrings, direct eye contact with camera, composed expression, slight raise of chin. Cinematic lighting, dark background. This is a title card. She is the authority. The frame belongs to her.' },
+  { id:5, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Thumbnail — Expressive Reaction', tools:['Google Flow','ChatGPT Image'], prompt:'Avatar character reference: plus-size Black woman, early 40s, box braids pulled up, deep brown skin, wearing a burgundy blazer. Eyebrows raised, eyes slightly wide, mouth just open — the expression of someone who just said something that surprised even herself. White or cream background for thumbnail cropping. Photorealistic. High contrast. She is the story.' },
+  { id:6, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Storytelling Mode — Reflective', tools:['Midjourney','Grok','Google Flow'], prompt:'Avatar character reference: plus-size Indigenous woman, late 30s, long straight dark hair loose, warm medium skin tone, wearing a soft rust-colored wrap top. Slightly off-camera gaze, expression thoughtful and inward — the look of someone recalling something real. Podcast environment, warm practical lighting. Photorealistic. She is telling the truth.' },
+  { id:7, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Closing Frame — Commanding', tools:['ChatGPT Image','Midjourney'], prompt:'Avatar character reference: plus-size South Asian woman, mid 40s, dark hair in a sleek low bun, rich warm complexion, wearing a structured blazer in charcoal with a blush undershirt. Arms crossed loosely, direct gaze, expression settled and certain. Clean studio background. Photorealistic, editorial. This is the closing image. She has said what she came to say.' },
+  { id:8, cat:'podcast', catLabel:'Podcast', catClass:'cat-podcast', title:'Behind the Mic — Full Setup', tools:['Google Flow','Midjourney'], prompt:'Avatar character reference: plus-size Black woman, early 50s, silver locs styled loosely, deep complexion, wearing a linen blazer in warm olive. Seated behind a minimal podcast microphone setup, looking slightly past camera with a quiet, knowing expression. Warm ambient studio lighting. Photorealistic. She has done this before. The frame knows it.' },
+  // UGC
+  { id:9, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Product Review — Unboxing Energy', tools:['ChatGPT Image','Google Flow'], prompt:'Avatar character reference: plus-size Black woman, early 30s, twist-out natural hair, medium brown skin, bright warm expression — genuine delight, not performance. Wearing a casual oversized crewneck in cream. Slightly above-eye-level angle as if filmed on a phone. Clean home background. Photorealistic. This is a woman who actually uses the product and loves it.' },
+  { id:10, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Before/After Reveal', tools:['Midjourney','ChatGPT Image'], prompt:'Avatar character reference: plus-size Afro-Latina woman, late 30s, curly hair framing her face, warm tan complexion, wearing a fitted wrap dress in blush pink. Confident posture, one hand on hip, direct gaze. Photorealistic, soft natural light. Expression: I already knew this would work. Use for transformation content — she is the after.' },
+  { id:11, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Talking Head — Direct Address', tools:['Google Flow','Grok'], prompt:'Avatar character reference: plus-size white woman, mid 40s, shoulder-length auburn hair, fair complexion with freckles, wearing a relaxed denim shirt. Direct eye contact, leaning slightly toward camera, easy conversational expression. Home office background blurred. Photorealistic. She is talking to her friend, not to a camera. This is word of mouth, not an ad.' },
+  { id:12, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Skeptic-to-Believer Arc', tools:['ChatGPT Image','Midjourney'], prompt:'Avatar character reference: plus-size Black woman, early 40s, short TWA natural hair, dark complexion, wearing a button-down in sage green. Expression: slightly raised brow, the look of someone who was skeptical and is now convinced. Arms loose, posture open. Clean bright background. Photorealistic. She did not believe it at first. She does now.' },
+  { id:13, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Lifestyle — At Home', tools:['Google Flow','ChatGPT Image'], prompt:'Avatar character reference: plus-size Asian woman, late 30s, dark hair in a loose low bun, warm light complexion, wearing a comfortable linen set in warm white. Sitting cross-legged on a couch, relaxed and present. Cozy home environment. Soft natural window light. Photorealistic. She is at home and she owns it. This is life, not a set.' },
+  { id:14, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'High-Energy Hook Frame', tools:['Midjourney','Grok'], prompt:'Avatar character reference: plus-size Black woman, late 20s, large curly afro, deep warm skin tone, wearing a bold color-block top in burgundy and cream. Expression: open mouth, eyebrows up, eyes lit — the three-second hook face. Bright clean background. Photorealistic, high contrast. This is the first frame. She has one second to stop the scroll.' },
+  { id:15, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Testimonial — Emotional Close', tools:['ChatGPT Image','Google Flow'], prompt:'Avatar character reference: plus-size mixed-race woman, mid 40s, shoulder-length locs, warm brown complexion, wearing a structured cardigan in deep olive. Expression: soft, sincere, the warmth of someone sharing something real. Direct gaze, slight smile. Clean neutral background. Photorealistic. This is the close. She means it.' },
+  { id:16, cat:'ugc', catLabel:'UGC Ad', catClass:'cat-ugc', title:'Problem Agitation Frame', tools:['Midjourney','ChatGPT Image'], prompt:'Avatar character reference: plus-size Black woman, early 40s, natural hair in a puff, medium-deep complexion, wearing a casual tee in charcoal. Expression: slight squint, knowing look — the face of someone naming a problem the viewer already has but has not said out loud. Arms crossed loosely. Clean background. Photorealistic. She knows. The viewer knows she knows.' },
+  // SOCIAL
+  { id:17, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Carousel Cover — Bold Statement', tools:['ChatGPT Image','Midjourney','Google Flow'], prompt:'Avatar character reference: plus-size Black woman, late 30s, defined twist-out, deep brown skin, wearing a structured blazer in burgundy. Direct gaze, chin slightly lifted, expression: certain. Clean cream background. Photorealistic, editorial. This is the cover slide. She is the headline.' },
+  { id:18, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Reels Hook Frame — Relatable', tools:['Google Flow','Grok'], prompt:'Avatar character reference: plus-size Latina woman, early 30s, dark wavy hair half up, warm medium complexion, wearing an oversized graphic tee. Caught mid-expression — not posed, real. Slight laugh, eyes bright. Indoor home background, casual. Photorealistic. She is not performing. She is living. The camera happened to be there.' },
+  { id:19, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Educational — Teaching Mode', tools:['ChatGPT Image','Midjourney'], prompt:'Avatar character reference: plus-size Black woman, mid 40s, locs pinned back, rich deep complexion, wearing a structured mock-neck in warm stone. Pointing gesture or hand raised, expression engaged and explanatory — the woman breaking something down. Clean background. Photorealistic, slightly elevated angle. She is the teacher. The frame confirms it.' },
+  { id:20, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Origin Story — Vulnerable & Real', tools:['Google Flow','ChatGPT Image'], prompt:'Avatar character reference: plus-size Black woman, early 40s, natural hair loose, medium-deep brown skin, wearing a soft knit top in warm cream. Expression: open, reflective, the look of someone telling the truth about where they started. Soft ambient light, minimal background. Photorealistic. This is not a highlight reel. This is the real story.' },
+  { id:21, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Trending Audio Reaction', tools:['Grok','Midjourney'], prompt:'Avatar character reference: plus-size Black woman, late 20s, long braids over one shoulder, warm brown skin, wearing a bold printed blouse. Expression: pointed, slightly dramatic, one eyebrow raised — the face that matches a trending audio clip of someone making a point. Photorealistic, bright and high contrast. She is the meme. She owns it.' },
+  { id:22, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Behind the Scenes — Candid Work', tools:['Google Flow','ChatGPT Image'], prompt:'Avatar character reference: plus-size South Asian woman, mid 30s, dark hair in a loose braid, warm golden-brown complexion, wearing casual work-from-home clothes — a comfortable pullover in sage. Seated at a desk, looking at something off-frame, expression concentrated. Warm home office light. Photorealistic. This is what building looks like. No filters.' },
+  { id:23, cat:'social', catLabel:'Social Content', catClass:'cat-social', title:'Pin Graphic — Pull Quote', tools:['ChatGPT Image','Midjourney'], prompt:'Avatar character reference: plus-size Black woman, late 40s, silver-streaked natural hair, deep complexion, wearing a structured wrap blouse in deep teal. Seated, composed, hands rested, direct soft gaze. Warm editorial lighting. Photorealistic. Vertical crop (4:5). She is the pull quote. The text lives beside her.' },
+  // SPOKESPERSON
+  { id:24, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'Primary Brand Face', tools:['Midjourney','ChatGPT Image','Google Flow'], prompt:'Avatar character reference: plus-size Black woman, early 40s, defined coil-out natural hair, deep brown complexion, wearing a tailored blazer in burgundy over a cream top. Standing, arms at side or loosely crossed, direct eye contact, expression: composed authority. Clean cream background. Photorealistic, editorial quality. This is the brand. This is her face. Every touchpoint she appears in should feel like this.' },
+  { id:25, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'Luxury Brand — Premium Positioning', tools:['Midjourney','Google Flow'], prompt:'Avatar character reference: plus-size Black woman, mid 40s, sleek updo, flawless deep complexion, wearing a structured minimal dress in warm black with gold jewelry — simple, deliberate, earned. Expression: calm, elevated, no performance. Cinematic lighting, dark editorial background. Photorealistic. She is the luxury. The product is an extension of her standard.' },
+  { id:26, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'Service Business — Trusted Expert', tools:['ChatGPT Image','Grok'], prompt:'Avatar character reference: plus-size mixed-race woman, late 40s, shoulder-length curls, warm medium-deep complexion, wearing a blazer in soft olive over a white blouse. Standing with slight forward lean, hands loosely clasped, expression warm and credible. Clean professional background. Photorealistic. She has done this before. Her presence is the testimonial.' },
+  { id:27, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'E-commerce — Product with Purpose', tools:['Google Flow','ChatGPT Image'], prompt:'Avatar character reference: plus-size Afro-Latina woman, early 30s, large curly hair, warm tan complexion, wearing a fitted dress in a rich jewel tone — cobalt or emerald — that photographs with intention. Holding or gesturing toward product space (leave foreground open). Expression: proud ownership. Bright editorial background. Photorealistic. She is the customer and the proof.' },
+  { id:28, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'Course Creator — Educational Authority', tools:['Midjourney','ChatGPT Image'], prompt:'Avatar character reference: plus-size Black woman, late 40s, natural hair in a defined low puff, rich dark complexion, wearing a structured cardigan in deep olive over a blouse. Standing with relaxed posture, arms slightly open, expression approachable and certain. Clean background in warm cream. Photorealistic. She built the curriculum. She is the proof it works.' },
+  { id:29, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'Coach — Transformation Energy', tools:['Google Flow','Grok','ChatGPT Image'], prompt:'Avatar character reference: plus-size Black woman, mid 40s, locs in a high bun, deep warm complexion, wearing a bold solid blouse in deep teal, gold hoops. Expression: direct and warm — the woman who will tell you the truth and then help you move. Arms loosely open. Light editorial background. Photorealistic. She has been where you are. She did not stay there.' },
+  { id:30, cat:'spokesperson', catLabel:'Brand Spokesperson', catClass:'cat-spokesperson', title:'CEO / Founder — Legacy Statement', tools:['Midjourney','Google Flow'], prompt:'Avatar character reference: plus-size Black woman, early 50s, silver locs styled with intention, deep complexion, wearing a structured blazer in deep burgundy, minimal jewelry, no distractions. Standing directly facing camera, expression settled and certain — this is not a debut. This is an arrival. Dark cinematic background, dramatic lighting. Photorealistic, editorial. She built something real. The frame knows it.' }
+];
+
+const CATS = {
+  all:          { title:'All Prompts',         desc:'Every avatar prompt across all four use cases. Filter by category to narrow your view.' },
+  podcast:      { title:'Podcast Prompts',     desc:'Host frames, thumbnails, storytelling shots, and authority frames for podcast content.' },
+  ugc:          { title:'UGC Ad Prompts',      desc:'Review, testimonial, hook, and conversion frames built for ad creative.' },
+  social:       { title:'Social Content Prompts', desc:'Carousel covers, Reels hooks, educational frames, and behind-the-scenes content.' },
+  spokesperson: { title:'Brand Spokesperson Prompts', desc:'Primary brand face, CEO, coach, course creator, and luxury positioning frames.' },
+  favorites:    { title:'Your Favorites',      desc:'Prompts you\'ve saved. Heart any prompt to add it here.' }
+};
+
+let currentFilter = 'all';
+let favorites = new Set();
+let searchQuery = '';
+
+function setFilter(filter, el) {
+  currentFilter = filter;
+  searchQuery = '';
+  document.getElementById('search-input').value = '';
+
+  // Update sidebar active states
+  document.querySelectorAll('.nav-btn, .cat-nav-item').forEach(b => b.classList.remove('active'));
+  if (el) el.classList.add('active');
+
+  renderPrompts();
+  updateHeader();
+}
+
+function updateHeader() {
+  const cat = CATS[currentFilter] || CATS.all;
+  document.getElementById('section-title').textContent = cat.title;
+  document.getElementById('section-desc').textContent = cat.desc;
+}
+
+function getFiltered() {
+  let list = PROMPTS;
+  if (currentFilter === 'favorites') {
+    list = list.filter(p => favorites.has(p.id));
+  } else if (currentFilter !== 'all') {
+    list = list.filter(p => p.cat === currentFilter);
+  }
+  if (searchQuery) {
+    const q = searchQuery.toLowerCase();
+    list = list.filter(p =>
+      p.title.toLowerCase().includes(q) ||
+      p.prompt.toLowerCase().includes(q) ||
+      p.catLabel.toLowerCase().includes(q) ||
+      p.tools.some(t => t.toLowerCase().includes(q))
+    );
+  }
+  return list;
+}
+
+function renderPrompts() {
+  const list = document.getElementById('prompts-list');
+  const filtered = getFiltered();
+  document.getElementById('visible-count').textContent = filtered.length;
+  document.getElementById('section-meta').textContent = `Showing ${filtered.length} prompt${filtered.length !== 1 ? 's' : ''}`;
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div class="no-results"><p>No prompts found.</p><small>Try a different filter or search term.</small></div>';
+    return;
+  }
+
+  list.innerHTML = filtered.map(p => `
+    <div class="prompt-card" id="card-${p.id}">
+      <div class="prompt-card-top">
+        <div class="prompt-title-row">
+          <span class="prompt-num">Prompt #${String(p.id).padStart(2,'0')} —</span>
+          <span class="prompt-name">${p.title}</span>
+          <span class="cat-badge ${p.catClass}">${p.catLabel}</span>
+        </div>
+        <div class="prompt-actions">
+          <button class="fav-btn ${favorites.has(p.id) ? 'favorited' : ''}" onclick="toggleFav(${p.id})" title="Save to favorites" aria-label="Save to favorites">
+            ${favorites.has(p.id) ? '♥' : '♡'}
+          </button>
+          <button class="copy-btn" id="copy-${p.id}" onclick="copyPrompt(${p.id})">
+            ⎘ Copy Prompt
+          </button>
+        </div>
+      </div>
+      <p class="prompt-body">${p.prompt}</p>
+      <div class="prompt-footer">
+        <div class="prompt-tools">
+          ${p.tools.map(t => `<span class="tool-tag">${t}</span>`).join('')}
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function copyPrompt(id) {
+  const p = PROMPTS.find(x => x.id === id);
+  if (!p) return;
+  navigator.clipboard.writeText(p.prompt).then(() => {
+    const btn = document.getElementById(`copy-${id}`);
+    btn.textContent = '✓ Copied';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.innerHTML = '⎘ Copy Prompt';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+function toggleFav(id) {
+  if (favorites.has(id)) {
+    favorites.delete(id);
+  } else {
+    favorites.add(id);
+  }
+  document.getElementById('fav-count').textContent = favorites.size;
+  renderPrompts();
+}
+
+document.getElementById('search-input').addEventListener('input', function() {
+  searchQuery = this.value.trim();
+  currentFilter = 'all';
+  document.querySelectorAll('.nav-btn, .cat-nav-item').forEach(b => b.classList.remove('active'));
+  renderPrompts();
+  document.getElementById('section-title').textContent = searchQuery ? `Search: "${searchQuery}"` : 'All Prompts';
+  document.getElementById('section-desc').textContent = 'Showing results across all categories.';
+});
+
+renderPrompts();
+</script>
+</body>
+</html>
